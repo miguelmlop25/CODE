@@ -1,0 +1,66 @@
+MPLINK 5.09, LINKER
+Linker Map File - Created Sun Oct 29 16:33:56 2023
+
+                                 Section Info
+                  Section       Type    Address   Location Size(Bytes)
+                ---------  ---------  ---------  ---------  ---------
+                   .org_0       code   0x000000    program   0x0000da
+                   .cinit    romdata   0x00006d    program   0x000004
+.config_2007_BUILD/DEFAULT/PRODUCTION/P5_PRUE       code   0x002007    program   0x000002
+
+
+
+                              Program Memory Usage 
+                               Start         End      
+                           ---------   ---------      
+                            0x000000    0x00006e      
+                            0x002007    0x002007      
+            112 out of 8454 program addresses used, program memory utilization is 1%
+
+
+
+                              Symbols - Sorted by Name
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                  ANDLoop   0x00004a    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+                  COMLoop   0x000065    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+           ContinuarResta   0x000048    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+            ContinuarSuma   0x00003a    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+            INICIO_OPCODE   0x000015    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+                  IORLoop   0x00005c    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+               OPERACION1   0x00002e    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+               OPERACION2   0x00003c    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+               OPERACION3   0x00004a    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+               OPERACION4   0x000053    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+               OPERACION5   0x00005c    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+               OPERACION6   0x000065    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+                RestaLoop   0x00003c    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+        ResultadoNegativo   0x000047    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+      SaltaDesbordamiento   0x000039    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+                 SumaLoop   0x00002e    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+                  XORLoop   0x000053    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+
+
+
+                              Symbols - Sorted by Address
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+            INICIO_OPCODE   0x000015    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+                 SumaLoop   0x00002e    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+               OPERACION1   0x00002e    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+      SaltaDesbordamiento   0x000039    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+            ContinuarSuma   0x00003a    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+               OPERACION2   0x00003c    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+                RestaLoop   0x00003c    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+        ResultadoNegativo   0x000047    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+           ContinuarResta   0x000048    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+               OPERACION3   0x00004a    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+                  ANDLoop   0x00004a    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+               OPERACION4   0x000053    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+                  XORLoop   0x000053    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+               OPERACION5   0x00005c    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+                  IORLoop   0x00005c    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+               OPERACION6   0x000065    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+                  COMLoop   0x000065    program     static C:\Users\migue\MPLABXProjects\P5_PRUEBA2.X\P5_PRUEBA2.asm
+
+

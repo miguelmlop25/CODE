@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <!-- Conectando con google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!--<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">-->
+
+
+    <title>Mercado libre</title>
+</head>
+
+<body>
+
+    <header class="top-banner">
+        <p> Envios gratis desde $149 si eres Meli+</p>
+    </header>
+
+    <div class="flex-container">
+        <img src="img/mercado.png" alt="logo de mercado libre" class="logo-mercado">
+        <div class="item1">
+            <input placeholder="Buscar productos, marcas y más...   | 🔍">
+        </div>
+        <div class="caja-oferta">
+            <div class="item2">Envío gratis</div>
+            <div class="item3">en tu primera compra
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Dejando a la barra sola para aplicar position sticty-->
+    <nav class="nav-principal">
+        <h1 class="logo">Ingresa tu código postal</h1>
+        <ul class="nav-lista">
+            <div class="menu">
+                <li><a href="#categoriasN">Categorías</a></li>
+                <li><a href="#catalogo">Ofertas</a></li>
+                <li><a href="#entregas">Cupones</a></li>
+                <li><a href="#categoriasN">Supermercado</a></li>
+                <li><a href="#categoriasN">Moda</a></li>
+                <li><a href="#catalogo">Mercado Play</a></li>
+                <li><a href="#contacto">Vender</a></li>
+                <li><a href="#contacto">Ayuda</a></li>
+            </div>
+            <div class="cuenta">
+                <li><a href="#contacto">Crea tu cuenta</a></li>
+                <li><a href="#contacto">Ingresa</a></li>
+                <li><a href="#contacto">Mis compras</a></li>
+                <li><a href="#contacto">🛒</a></li>
+            </div>
+        </ul>
+    </nav>
+
+    <article>
+        <div class="container-portada">
+            <img src="img/inicio.png" class="fondo" alt="Portada de inicio">
+        </div>
+    </article>
+
+    <main>
+        <section id="catalogo">
+            <div class="catalogo-contenedor">
+                <div class="producto-tarjeta">
+                    <img src="img/1hora.png" alt="audifonos 1hora" class="producto-img">
+                    <h3 class="producto-titulo">Auriculares 1HORA</h3>
+                    <p class="producto-desc">
+                        El mejor sonido al mejor precio.
+                    </p>
+                    <p class="producto-precio">$299 MXN</p>
+
+                    <div class="contenedor-compra">
+                        <img src="img/full.png" alt="full" class="full">
+                        <button class="producto-btn">Agregar al carrito</button>
+                    </div>
+                </div>
+
+                <div class="producto-tarjeta">
+                    <!-- Agregar page de oferta position:Abosulure-->
+                    <span class="producto-badge">Oferta Plus</span>
+                    <img src="img/freebudspro.png" alt="Washitape decorativo" class="producto-img">
+                    <h3 class="producto-titulo">Huawei Freebuds Pro</h3>
+                    <p class="producto-desc">
+                        Sonido de alta calidad con cancelación de ruido activa.
+                    </p>
+                    <p class="producto-precio">$1999 MXN</p>
+
+                    <div class="contenedor-compra">
+                        <img src="img/full.png" alt="full" class="full">
+                        <button class="producto-btn">Agregar al carrito</button>
+                    </div>
+                </div>
+
+                <div class="producto-tarjeta">
+                    <img src="img/jbl.png" alt="Libreta kawaii" class="producto-img">
+                    <h3 class="producto-titulo">Audífonos JBL</h3>
+                    <p class="producto-desc">
+                        Escucha tu música en la más alta calidad y sin pérdidas.
+                    </p>
+                    <p class="producto-precio">$1599 MXN</p>
+                    <div class="contenedor-compra">
+                        <img src="img/full.png" alt="full" class="full">
+                        <button class="producto-btn">Agregar al carrito</button>
+                    </div>
+                </div>
+
+                <div class="producto-tarjeta">
+                    <!-- Agregar page de oferta position:Abosulure-->
+                    <span class="producto-badge">Oferta Plus</span>
+                    <img src="img/ugreen.png" alt="Pluma de gel kawaii" class="producto-img">
+                    <h3 class="producto-titulo">Audífonos Ugreen</h3>
+                    <p class="producto-desc">
+                        Calidad de audio con el códec LDAC y HiFi.
+                    </p>
+                    <p class="producto-precio">$2199 MXN</p>
+                    <div class="contenedor-compra">
+                        <img src="img/full.png" alt="full" class="full">
+                        <button class="producto-btn">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section>
+            <div class="beneficios">
+                <div class="item">
+                    <img src="img/CARRO.png" alt="Envío" class="icono-beneficio">
+                    <p>Envío gratis en millones de productos desde $149</p>
+                </div>
+
+                <div class="item">
+                    <img src="img/moneda.png" alt="Cashback" class="icono-beneficio">
+                    <p>Cashback en tus compras y pagos</p>
+                </div>
+
+                <div class="item">
+                    <img src="img/tarjeta.png" alt="MSI" class="icono-beneficio">
+                    <p>3 meses sin intereses</p>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="entregas">
+            <h2>Entregas y envíos</h2>
+            <p>¡Envíos gratis desde $149 si eres meli+, suscríbete ahora!</p>
+            <ul>
+                <li><strong>Envíos nacionales:</strong> A todo México por paquetería (3 a 7 días hábiles).</li>
+                <li><strong>Envíos express:</strong> Disponible en zonas seleccionadas (1 a 2 días hábiles).</li>
+                <li><strong>Entrega local:</strong> Punto de entrega acordado en CDMX (sin costo extra).</li>
+                <li><strong>Seguimiento:</strong> Te enviamos tu número de guía por correo o WhatsApp.</li>
+            </ul>
+            </p>
+        </section>
+
+        <section id="categoriasN">
+            <div class="categorias">
+                <div class="items"> <img src="img/1.png" alt="categoria"> </div>
+                <div class="items"> <img src="img/2.png" alt="categoria"> </div>
+                <div class="items"> <img src="img/3.png" alt="categoria"> </div>
+                <div class="items"> <img src="img/4.png" alt="categoria"> </div>
+                <div class="items"> <img src="img/5.png" alt="categoria"> </div>
+                <div class="items"> <img src="img/6.png" alt="categoria"> </div>
+                <div class="items"> <img src="img/7.png" alt="categoria"> </div>
+                <div class="items"> <img src="img/8.png" alt="categoria"> </div>
+                <div class="items"> <img src="img/9.png" alt="categoria"> </div>
+                <div class="items"> <img src="img/10.png" alt="categoria"> </div>
+                <div class="items"> <img src="img/11.png" alt="categoria"> </div>
+                <div class="items"> <img src="img/12.png" alt="categoria"> </div>
+            </div>
+        </section>
+
+        <section id="acerca">
+            <h2>Acerca de Nosotros</h2>
+            <p>
+                ¡Mercado libre una empresa comprometida con sus clientes desde hace 25 años!
+            </p>
+        </section>
+
+        <!-- NUEVA SECCION DE PERSONAS   -->
+
+        <section id="equipo" class="equipo-section">
+            <h2>Beneficios de comprar en Mercado Libre</h2>
+            <p>¡Disfruta de grandes beneficios además de poder pagar a MSI sin tarjeta y también paga con tu TC de
+                Mercado Pago!</p>
+        </section>
+
+        <div class="equipo-contenedor">
+            <!-- Tarjeta 1 -->
+            <article class="equipo-card">
+                <img class="equipo-foto" src="img/card1.png" alt="Foto de la CEO">
+                <h3>Elige cómo pagar</h3>
+
+                <p class="equipo-desc">Puedes pagar con tarjeta, débito, efectivo o con Meses sin Tarjeta.
+                </p>
+                <p class="equipo-rol">Cómo pagar con Mercado Pago</p>
+            </article>
+
+            <!-- Tarjeta 2 -->
+            <article class="equipo-card">
+                <img class="equipo-foto" src="img/card2.png" alt="Foto de la CEO">
+                <h3>Envío gratis por ser Meli+</h3>
+
+                <p class="equipo-desc">Además, puedes elegir un día de la semana para recibir tus compras con Tu día de
+                    entregas.</p>
+                <p class="equipo-rol">Conoce más sobre este beneficio</p>
+            </article>
+
+            <!-- Tarjeta 3 -->
+            <article class="equipo-card">
+                <img class="equipo-foto" src="img/card3.png" alt="Foto de la CEO">
+                <h3>Seguridad, de principio a fin</h3>
+
+                <p class="equipo-desc">¿No te gusta? ¡Devuélvelo! En Mercado Libre, no hay nada que no puedas hacer,
+                    porque estás siempre protegido.</p>
+                <p class="equipo-rol">Cómo te protegemos</p>
+            </article>
+
+        </div>
+
+        <section id="contacto" class="contacto-section">
+            <div class="contacto-contenido">
+                <h2>Contacto</h2>
+                <p>¿Tienes dudas sobre un producto, envíos o pedidos personalizados? Escríbenos.</p>
+
+                <p><strong>Correo:</strong> contacto@mercadolibre.mx</p>
+                <p><strong>WhatsApp:</strong> +52 55 0000 0000</p>
+                <p><strong>Horario:</strong> Lunes a viernes 10:00 a 19:00 hrs.</p>
+            </div>
+
+            <aside class="contacto-aside">
+                <form class="form-contacto">
+                    <h3>Envíanos un mensaje</h3>
+
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" placeholder="Escribe tu nombre">
+
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" placeholder="correo@ejemplo.com">
+
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" rows="4" placeholder="Cuéntanos en qué podemos ayudarte"></textarea>
+
+                    <button type="submit">Enviar mensaje</button>
+                </form>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <p>Copyright © 1999-2025 El presente canal de instrucción o ambiente, es operado por DeRemate.Com de México, S.
+            de R.L. de C.V. identificada bajo la marca comercial "Mercado Libre®".</p>
+        <p>Blvd. Miguel de Cervantes Saavedra 161, Pisos 14 y 15, Granada, Miguel Hidalgo, 11520 Ciudad de México, CDMX,
+            México</p>
+    </footer>
+
+    <a href="#catalogo" class="boton-carrito">Ver carrrito</a>
+</body>
+
+</html>

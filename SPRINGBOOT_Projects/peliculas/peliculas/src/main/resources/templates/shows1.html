@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>IMDB: Top 5 Episodes</title>
+    <style>
+        body {
+            background-color: #180e18;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h2 {
+            color: #f5c518;
+        }
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #444;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #333;
+            color: #f5c518;
+        }
+        tr:nth-child(even) {
+            background-color: #222;
+        }
+    </style>
+</head>
+<body>
+<h2>IMDB: Top 5 Episodes</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Episode</th>
+        <th>Rating</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="show : ${shows}">
+        <td th:text="${show.title}"></td>
+        <td th:text="${show.episode}"></td>
+        <td th:text="${show.rating}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

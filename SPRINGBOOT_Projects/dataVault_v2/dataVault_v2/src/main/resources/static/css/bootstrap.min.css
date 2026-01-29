@@ -1,0 +1,45 @@
+import serial
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+ser = serial.Serial("COM3", 115200)
+
+sample_rate = 20000  # Hz, mismo que en Arduino
+num_samples = 500    # Debe coincidir con el Arduino
+
+while True:
+    line = ser.readline().decode().strip()
+    if line == "START":
+        samples = []
+        while True:
+            line = ser.readline().decode().strip()
+            if line == "END":
+                break
+            try:
+                samples.append(int(line))
+            except:
+                pass
+
+        # Convertir a numpy
+        data = np.array(samples)
+
+        # Reconstrucción del tiempo
+        t = np.arange(len(data)) / sample_rate
+
+        # FFT para calcular frecuencia
+        fft_vals = np.fft.fft(data - np.mean(data))
+        freqs = np.fft.fftfreq(len(data), 1/sample_rate)
+        idx = np.argmax(np.abs(fft_vals[:len(fft_vals)//2]))
+        freq_dominante = abs(freqs[idx])
+
+        print(f"Frecuencia detectada: {freq_dominante:.2f} Hz")
+
+        # Graficar señal
+        plt.figure(figsize=(10,4))
+        plt.plot(t, data)
+        plt.title(f"Señal capturada - {freq_dominante:.2f} Hz")
+        plt.xlabel("Tiempo (s)")
+        plt.ylabel("ADC")
+        plt.grid()
+        plt.show()

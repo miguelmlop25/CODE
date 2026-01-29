@@ -1,0 +1,17 @@
+<!-- File: src/main/resources/templates/promedioResultado.html -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado del Promedio</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-4">
+    <h3 class="display-6 mb-3">Precio promedio calculado</h3>
+    <p th:text="'El precio promedio es: ' + ${#numbers.formatDecimal(promedio, 1, 'POINT', 2, 'POINT')}"></p>
+    <a th:href="@{/automoviles/index}" class="btn btn-secondary">Volver al menú</a>
+</div>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalle de Reclutador</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1>Detalle de Reclutador</h1>
+    <p><strong>ID:</strong> <span th:text="${reclutador.id}"></span></p>
+    <p><strong>Nombre:</strong> <span th:text="${reclutador.nombre}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${reclutador.email}"></span></p>
+    <p><strong>Teléfono:</strong> <span th:text="${reclutador.telefono}"></span></p>
+    <p><strong>Empresa:</strong> <span th:text="${reclutador.empresa}"></span></p>
+    <a href="/reclutadores" class="btn btn-secondary">Volver a la lista</a>
+</div>
+</body>
+</html>

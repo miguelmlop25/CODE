@@ -1,0 +1,36 @@
+<!-- File: src/main/resources/templates/buscarCategoriaRango.html -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Búsqueda por Categoría y Rango de Años</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-4">
+    <h3 class="display-6 mb-3">Buscar refacciones por categoría y rango de años</h3>
+    <form th:action="@{/automoviles/buscarCategoriaRango}" method="get" class="row g-3">
+        <div class="col-md-6">
+            <label for="categoria" class="form-label">Categoría</label>
+            <input type="text" id="categoria" name="categoria" class="form-control"
+                   placeholder="Ejemplo: Motor" required>
+        </div>
+        <div class="col-md-3">
+            <label for="inicio" class="form-label">Año Inicio</label>
+            <input type="number" id="inicio" name="inicio" class="form-control"
+                   placeholder="Ejemplo: 2020" required>
+        </div>
+        <div class="col-md-3">
+            <label for="fin" class="form-label">Año Fin</label>
+            <input type="number" id="fin" name="fin" class="form-control"
+                   placeholder="Ejemplo: 2024" required>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            <a th:href="@{/automoviles/refacciones}" class="btn btn-secondary">Volver</a>
+        </div>
+    </form>
+</div>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

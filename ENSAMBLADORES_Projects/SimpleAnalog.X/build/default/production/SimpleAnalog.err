@@ -1,0 +1,4 @@
+Message[302] C:\USERS\MIGUE\MPLABXPROJECTS\SIMPLEANALOG.X\SIMPLEANALOG.ASM 11 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] C:\USERS\MIGUE\MPLABXPROJECTS\SIMPLEANALOG.X\SIMPLEANALOG.ASM 13 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] C:\USERS\MIGUE\MPLABXPROJECTS\SIMPLEANALOG.X\SIMPLEANALOG.ASM 17 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] C:\USERS\MIGUE\MPLABXPROJECTS\SIMPLEANALOG.X\DELAYS_4MHZ.INC 12 : Register in operand not in bank 0.  Ensure that bank bits are correct.

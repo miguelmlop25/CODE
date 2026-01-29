@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/aspirante/dashboard">
+            <i class="bi bi-person-circle"></i> Panel Aspirante
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/aspirante/dashboard">
+                        <i class="bi bi-speedometer2"></i> Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/aspirante/vacantes">
+                        <i class="bi bi-search"></i> Buscar Vacantes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/aspirante/solicitudes">
+                        <i class="bi bi-file-earmark-text"></i> Mis Solicitudes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/aspirante/perfil">
+                        <i class="bi bi-person"></i> Mi Perfil
+                    </a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="btn btn-outline-light">
+                            <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Content -->
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <h3 class="card-title mb-4">
+                        <i class="bi bi-person-fill"></i> Mi Perfil
+                    </h3>
+
+                    <!-- Mensajes -->
+                    <div th:if="${mensaje}" class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="bi bi-check-circle me-2"></i>
+                        <span th:text="${mensaje}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <span th:text="${error}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <!-- Información del perfil -->
+                    <div class="mb-4">
+                        <h5>Información Personal</h5>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Nombre:</strong> <span th:text="${aspirante.nombre}"></span></p>
+                                <p><strong>Correo:</strong> <span th:text="${aspirante.correo}"></span></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Rol:</strong> <span class="badge bg-primary">Aspirante</span></p>
+                                <p><strong>Cuenta verificada:</strong>
+                                    <span th:if="${aspirante.verificado}" class="badge bg-success">
+                                            <i class="bi bi-check-circle"></i> Verificada
+                                        </span>
+                                    <span th:unless="${aspirante.verificado}" class="badge bg-warning">
+                                            <i class="bi bi-exclamation-circle"></i> Pendiente
+                                        </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario para editar habilidades -->
+                    <div>
+                        <h5>Habilidades y Experiencia</h5>
+                        <hr>
+                        <form th:action="@{/aspirante/perfil/actualizar}" method="post">
+                            <div class="mb-3">
+                                <label for="habilidades" class="form-label">
+                                    Describe tus habilidades, experiencia y conocimientos
+                                </label>
+                                <textarea class="form-control" id="habilidades" name="habilidades"
+                                          rows="6" th:text="${aspirante.habilidades}" required></textarea>
+                                <small class="text-muted">
+                                    Incluye tus conocimientos técnicos, años de experiencia, certificaciones, etc.
+                                </small>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Guardar Cambios
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Información adicional -->
+                    <div class="mt-4 pt-3 border-top">
+                        <h6 class="text-muted">Información de la Cuenta</h6>
+                        <p class="small text-muted mb-1">
+                            <strong>Fecha de registro:</strong>
+                            <span th:text="${#temporals.format(aspirante.createdAt, 'dd/MM/yyyy HH:mm')}"></span>
+                        </p>
+                        <p class="small text-muted mb-0">
+                            <strong>Última actualización:</strong>
+                            <span th:text="${#temporals.format(aspirante.updatedAt, 'dd/MM/yyyy HH:mm')}"></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

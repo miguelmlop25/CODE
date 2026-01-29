@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Calificación</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container">
+    <h1 class="display-2">Calificación</h1>
+    <table id="table" class="table table-striped">
+        <thead>
+        <tr>
+            <th>Estudiante</th>
+            <th>Asignatura</th>
+            <th>Calificación</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:object="${calif1}">
+            <td th:text="*{nombre}"></td>
+            <td th:text="*{asignatura}"></td>
+            <td th:text="*{puntuacion}"></td>
+        </tr>
+        <tr th:object="${calif2}">
+            <td th:text="*{nombre}"></td>
+            <td th:text="*{asignatura}"></td>
+            <td th:text="*{puntuacion}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

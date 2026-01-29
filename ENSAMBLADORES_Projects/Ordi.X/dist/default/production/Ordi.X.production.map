@@ -1,0 +1,62 @@
+MPLINK 5.09, LINKER
+Linker Map File - Created Mon Dec 04 21:54:53 2023
+
+                                 Section Info
+                  Section       Type    Address   Location Size(Bytes)
+                ---------  ---------  ---------  ---------  ---------
+                   .org_0       code   0x000000    program   0x0000ce
+                   .cinit    romdata   0x000067    program   0x000004
+.config_2007_BUILD/DEFAULT/PRODUCTION/ORDI.O       code   0x002007    program   0x000002
+
+
+
+                              Program Memory Usage 
+                               Start         End      
+                           ---------   ---------      
+                            0x000000    0x000068      
+                            0x002007    0x002007      
+            106 out of 8454 program addresses used, program memory utilization is 1%
+
+
+
+                              Symbols - Sorted by Name
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+             _.org_0_004E   0x00004e    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+             _.org_0_0055   0x000055    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+             _.org_0_005A   0x00005a    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+             _.org_0_0065   0x000065    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+             clean_screen   0x00002b    program     static C:\Users\migue\MPLABXProjects\Ordi.X\Ordi.asm
+               config_LCD   0x000035    program     static C:\Users\migue\MPLABXProjects\Ordi.X\Ordi.asm
+            config_timer0   0x000045    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+               delay_1_ms   0x00005c    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+                delay_1_s   0x000050    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+                 delay_ms   0x000057    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+                  delay_s   0x00004b    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+                     loop   0x00000a    program     static C:\Users\migue\MPLABXProjects\Ordi.X\Ordi.asm
+                send_hola   0x000011    program     static C:\Users\migue\MPLABXProjects\Ordi.X\Ordi.asm
+              send_letter   0x000024    program     static C:\Users\migue\MPLABXProjects\Ordi.X\Ordi.asm
+              send_letter   0x000024    program     static C:\Users\migue\MPLABXProjects\Ordi.X\Ordi.asm
+
+
+
+                              Symbols - Sorted by Address
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                     loop   0x00000a    program     static C:\Users\migue\MPLABXProjects\Ordi.X\Ordi.asm
+                send_hola   0x000011    program     static C:\Users\migue\MPLABXProjects\Ordi.X\Ordi.asm
+              send_letter   0x000024    program     static C:\Users\migue\MPLABXProjects\Ordi.X\Ordi.asm
+              send_letter   0x000024    program     static C:\Users\migue\MPLABXProjects\Ordi.X\Ordi.asm
+             clean_screen   0x00002b    program     static C:\Users\migue\MPLABXProjects\Ordi.X\Ordi.asm
+               config_LCD   0x000035    program     static C:\Users\migue\MPLABXProjects\Ordi.X\Ordi.asm
+            config_timer0   0x000045    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+                  delay_s   0x00004b    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+             _.org_0_004E   0x00004e    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+                delay_1_s   0x000050    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+             _.org_0_0055   0x000055    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+                 delay_ms   0x000057    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+             _.org_0_005A   0x00005a    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+               delay_1_ms   0x00005c    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+             _.org_0_0065   0x000065    program     static C:\Users\migue\MPLABXProjects\Ordi.X\delays_4MHz.inc
+
+

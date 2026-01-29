@@ -1,0 +1,69 @@
+<!-- File: src/main/resources/templates/index.html -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú Principal - Refacciones</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="display-4 mb-4">Menú Principal - Refacciones Automotrices</h1>
+    <p class="lead">Selecciona una de las opciones para realizar consultas:</p>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <a th:href="@{/automoviles/refacciones}" class="btn btn-primary w-100">
+                📋 Ver listado de refacciones
+            </a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a th:href="@{/automoviles/formBuscarCategoria}" class="btn btn-success w-100">
+                🔎 Buscar refacciones por categoría
+            </a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a th:href="@{/automoviles/formBuscarAnio}" class="btn btn-info w-100">
+                📅 Buscar refacciones por año
+            </a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a th:href="@{/automoviles/formPromedioCategoria}" class="btn btn-warning w-100">
+                📊 Calcular promedio por categoría
+            </a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a th:href="@{/automoviles/formBuscarCategoriaRango}" class="btn btn-danger w-100">
+                🗂️ Buscar por categoría y rango de años
+            </a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a th:href="@{/automoviles/formBuscarPrecioMayor}" class="btn btn-primary w-100">
+                💰 Buscar por precio mayor a un valor
+            </a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a th:href="@{/automoviles/formBuscarNombreContiene}" class="btn btn-success w-100">
+                🔍 Buscar por palabra en nombre
+            </a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a th:href="@{/automoviles/ordenarPorAnio}" class="btn btn-secondary w-100">
+                ⬆️ Ordenar refacciones por año
+            </a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a th:href="@{/automoviles/formBuscarNombreExacto}" class="btn btn-info w-100">
+                📄 Buscar por nombre exacto
+            </a>
+        </div>
+        <div class="col-md-6 mb-3">
+            <a th:href="@{/automoviles/crear}" class="btn btn-dark w-100">
+                🏪 Registrar nueva refaccionaria
+            </a>
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

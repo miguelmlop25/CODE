@@ -1,0 +1,86 @@
+MPLINK 5.09, LINKER
+Linker Map File - Created Wed Dec 13 16:21:10 2023
+
+                                 Section Info
+                  Section       Type    Address   Location Size(Bytes)
+                ---------  ---------  ---------  ---------  ---------
+                   .org_0       code   0x000000    program   0x00038c
+                   .cinit    romdata   0x0001c6    program   0x000004
+.config_2007_BUILD/DEFAULT/PRODUCTION/ORDI2.O       code   0x002007    program   0x000002
+
+
+
+                              Program Memory Usage 
+                               Start         End      
+                           ---------   ---------      
+                            0x000000    0x0001c7      
+                            0x002007    0x002007      
+            457 out of 8454 program addresses used, program memory utilization is 5%
+
+
+
+                              Symbols - Sorted by Name
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+               BLINK_LOOP   0x000127    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+             _.org_0_0172   0x000172    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+             _.org_0_0179   0x000179    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+             _.org_0_017E   0x00017e    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+             _.org_0_0189   0x000189    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+             _.org_0_018D   0x00018d    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+             _.org_0_0192   0x000192    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+           blink_sentence   0x000125    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+             clean_screen   0x00014f    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+               config_LCD   0x000159    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+            config_timer0   0x000169    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+               delay_1_ms   0x000180    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+                delay_1_s   0x000174    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+               delay_1_us   0x000194    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+              delay_1_us1   0x00018b    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+                 delay_ms   0x00017b    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+                  delay_s   0x00016f    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+                     loop   0x000009    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+              send_letter   0x000148    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_A   0x000076    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_B   0x000089    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_C   0x00009e    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_D   0x0000b5    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_E   0x0000ce    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_F   0x0000e9    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_G   0x000106    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+            show_sentence   0x000065    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+
+
+
+                              Symbols - Sorted by Address
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                     loop   0x000009    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+            show_sentence   0x000065    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_A   0x000076    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_B   0x000089    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_C   0x00009e    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_D   0x0000b5    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_E   0x0000ce    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_F   0x0000e9    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+                   show_G   0x000106    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+           blink_sentence   0x000125    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+               BLINK_LOOP   0x000127    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+              send_letter   0x000148    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+             clean_screen   0x00014f    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+               config_LCD   0x000159    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\ORDI2.asm
+            config_timer0   0x000169    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+                  delay_s   0x00016f    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+             _.org_0_0172   0x000172    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+                delay_1_s   0x000174    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+             _.org_0_0179   0x000179    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+                 delay_ms   0x00017b    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+             _.org_0_017E   0x00017e    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+               delay_1_ms   0x000180    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+             _.org_0_0189   0x000189    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+              delay_1_us1   0x00018b    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+             _.org_0_018D   0x00018d    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+             _.org_0_0192   0x000192    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+               delay_1_us   0x000194    program     static C:\Users\migue\MPLABXProjects\ORDI2.X\delays_4MHz.inc
+
+

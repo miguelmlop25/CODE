@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${vacanteId != null ? 'Editar Vacante' : 'Nueva Vacante'}">Nueva Vacante</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/empleador/dashboard">
+            <i class="bi bi-building"></i> Panel Empleador
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/empleador/dashboard">
+                        <i class="bi bi-speedometer2"></i> Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/empleador/vacantes">
+                        <i class="bi bi-list-ul"></i> Mis Vacantes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/empleador/vacante/nueva">
+                        <i class="bi bi-plus-circle"></i> Nueva Vacante
+                    </a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="btn btn-outline-light">
+                            <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Content -->
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <h3 class="card-title mb-4">
+                        <i class="bi bi-file-earmark-plus"></i>
+                        <span th:text="${vacanteId != null ? 'Editar Vacante' : 'Publicar Nueva Vacante'}"></span>
+                    </h3>
+
+                    <!-- Mensajes -->
+                    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <span th:text="${error}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <form th:action="${vacanteId != null ? '/empleador/vacante/' + vacanteId + '/editar' : '/empleador/vacante/nueva'}"
+                          th:object="${vacante}" method="post">
+
+                        <div class="mb-3">
+                            <label for="titulo" class="form-label">Título del Puesto *</label>
+                            <input type="text" class="form-control" id="titulo" th:field="*{titulo}"
+                                   placeholder="Ej: Desarrollador Java Senior" required>
+                            <div th:if="${#fields.hasErrors('titulo')}" class="text-danger small" th:errors="*{titulo}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">Descripción *</label>
+                            <textarea class="form-control" id="descripcion" th:field="*{descripcion}" rows="4"
+                                      placeholder="Describe las responsabilidades del puesto..." required></textarea>
+                            <div th:if="${#fields.hasErrors('descripcion')}" class="text-danger small" th:errors="*{descripcion}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="requisitos" class="form-label">Requisitos *</label>
+                            <textarea class="form-control" id="requisitos" th:field="*{requisitos}" rows="4"
+                                      placeholder="Ej: Licenciatura en Sistemas, 3 años de experiencia..." required></textarea>
+                            <div th:if="${#fields.hasErrors('requisitos')}" class="text-danger small" th:errors="*{requisitos}"></div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="ubicacion" class="form-label">Ubicación *</label>
+                                <input type="text" class="form-control" id="ubicacion" th:field="*{ubicacion}"
+                                       placeholder="Ej: Ciudad de México" required>
+                                <div th:if="${#fields.hasErrors('ubicacion')}" class="text-danger small" th:errors="*{ubicacion}"></div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="tipoTrabajo" class="form-label">Tipo de Trabajo *</label>
+                                <select class="form-select" id="tipoTrabajo" th:field="*{tipoTrabajo}" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="TIEMPO_COMPLETO">Tiempo Completo</option>
+                                    <option value="MEDIO_TIEMPO">Medio Tiempo</option>
+                                    <option value="PRACTICAS">Prácticas</option>
+                                    <option value="CONTRATO">Contrato</option>
+                                    <option value="FREELANCE">Freelance</option>
+                                </select>
+                                <div th:if="${#fields.hasErrors('tipoTrabajo')}" class="text-danger small" th:errors="*{tipoTrabajo}"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="salario" class="form-label">Salario (MXN) *</label>
+                            <input type="number" class="form-control" id="salario" th:field="*{salario}"
+                                   placeholder="Ej: 25000" step="0.01" required>
+                            <div th:if="${#fields.hasErrors('salario')}" class="text-danger small" th:errors="*{salario}"></div>
+                        </div>
+
+                        <div class="mb-3" th:if="${vacanteId != null}">
+                            <label for="estado" class="form-label">Estado</label>
+                            <select class="form-select" id="estado" th:field="*{estado}">
+                                <option value="PUBLICADA">Publicada</option>
+                                <option value="CERRADA">Cerrada</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/empleador/vacantes" class="btn btn-secondary">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i>
+                                <span th:text="${vacanteId != null ? 'Actualizar' : 'Publicar'}"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

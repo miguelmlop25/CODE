@@ -1,0 +1,1077 @@
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+Warning[205]: Found directive in column 1. (__CONFIG)
+2007   3F79           00001 __CONFIG _FOSC_XT & _WDTE_OFF & _PWRTE_OFF & _BOREN_ON & _LVP_OFF & _CPD_OFF & _WRT_OFF & _CP_OFF
+                      00002     LIST P = 16F877A
+                      00003     #include<p16f877a.inc>
+                      00001         LIST
+                      00002 
+                      00003 ;==========================================================================
+                      00004 ; Build date : Mar 17 2019
+                      00005 ;  MPASM PIC16F877A processor include
+                      00006 ; 
+                      00007 ;  (c) Copyright 1999-2019 Microchip Technology, All rights reserved
+                      00008 ;==========================================================================
+                      00009 
+                      00567         LIST
+                      00004 
+                      00005     #define RS PORTD,2
+                      00006     #define RW PORTD,3
+                      00007     #define EN PORTD,4
+                      00008     #define LCD_out PORTB
+                      00009 
+                      00010     CBLOCK 0x20
+                      00011 
+                      00012     ENDC
+                      00013 
+                      00014     ORG 0x00
+0000   1303           00015     BCF STATUS, RP1
+0001   1683           00016     BSF STATUS, RP0
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0002   0188           00017     CLRF TRISD
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0003   0186           00018     CLRF TRISB
+0004   1283           00019     BCF STATUS, RP0
+0005   0186           00020     CLRF PORTB
+0006   0188           00021     CLRF PORTD
+0007   2???           00022     CALL config_LCD
+0008   2???           00023     CALL clean_screen
+                      00024 
+Warning[207]: Found label after column 1. (loop)
+0009                  00025     loop
+                      00026 
+0009   2???           00027     CALL show_sentence ;Delizamiento  la derecha 
+000A   3001           00028     MOVLW .1
+000B   2???           00029     CALL delay_1_us
+000C   2???           00030     CALL clean_screen
+000D   3001           00031     MOVLW .1
+000E   2???           00032     CALL delay_1_us
+                      00033     
+000F   2???           00034     CALL show_A
+0010   3001           00035     MOVLW .1
+0011   2???           00036     CALL delay_1_us
+0012   2???           00037     CALL clean_screen
+0013   3001           00038     MOVLW .1
+0014   2???           00039     CALL delay_1_us
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00040     
+0015   2???           00041     CALL show_B
+0016   3001           00042     MOVLW .1
+0017   2???           00043     CALL delay_1_us
+0018   2???           00044     CALL clean_screen
+0019   3001           00045     MOVLW .1
+001A   2???           00046     CALL delay_1_us
+                      00047     
+001B   2???           00048     CALL show_C
+001C   3001           00049     MOVLW .1
+001D   2???           00050     CALL delay_1_us
+001E   2???           00051     CALL clean_screen
+001F   3001           00052     MOVLW .1
+0020   2???           00053     CALL delay_1_us
+                      00054     
+0021   2???           00055     CALL show_D
+0022   3001           00056     MOVLW .1
+0023   2???           00057     CALL delay_1_us
+0024   2???           00058     CALL clean_screen
+0025   3001           00059     MOVLW .1
+0026   2???           00060     CALL delay_1_us
+                      00061     
+0027   2???           00062     CALL show_E
+0028   3001           00063     MOVLW .1
+0029   2???           00064     CALL delay_1_us
+002A   2???           00065     CALL clean_screen
+002B   3001           00066     MOVLW .1
+002C   2???           00067     CALL delay_1_us
+                      00068     
+002D   2???           00069     CALL show_F
+002E   3001           00070     MOVLW .1
+002F   2???           00071     CALL delay_1_us
+0030   2???           00072     CALL clean_screen
+0031   3001           00073     MOVLW .1
+0032   2???           00074     CALL delay_1_us
+                      00075     
+0033   2???           00076     CALL show_G
+0034   3001           00077     MOVLW .1
+0035   2???           00078     CALL delay_1_us
+0036   2???           00079     CALL clean_screen
+0037   3001           00080     MOVLW .1
+0038   2???           00081     CALL delay_1_us
+                      00082     
+0039   2???           00083     CALL show_F ;Dezlizamiento a la izquierda
+003A   3001           00084     MOVLW .1
+003B   2???           00085     CALL delay_1_us
+003C   2???           00086     CALL clean_screen
+003D   3001           00087     MOVLW .1
+003E   2???           00088     CALL delay_1_us
+                      00089     
+003F   2???           00090     CALL show_E
+0040   3001           00091     MOVLW .1
+0041   2???           00092     CALL delay_1_us
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0042   2???           00093     CALL clean_screen
+0043   3001           00094     MOVLW .1
+0044   2???           00095     CALL delay_1_us
+                      00096     
+0045   2???           00097     CALL show_D
+0046   3001           00098     MOVLW .1
+0047   2???           00099     CALL delay_1_us
+0048   2???           00100     CALL clean_screen
+0049   3001           00101     MOVLW .1
+004A   2???           00102     CALL delay_1_us
+                      00103     
+004B   2???           00104     CALL show_C
+004C   3001           00105     MOVLW .1
+004D   2???           00106     CALL delay_1_us
+004E   2???           00107     CALL clean_screen
+004F   3001           00108     MOVLW .1
+0050   2???           00109     CALL delay_1_us
+                      00110     
+0051   2???           00111     CALL show_B
+0052   3001           00112     MOVLW .1
+0053   2???           00113     CALL delay_1_us
+0054   2???           00114     CALL clean_screen
+0055   3001           00115     MOVLW .1
+0056   2???           00116     CALL delay_1_us
+                      00117     
+0057   2???           00118     CALL show_A
+0058   3001           00119     MOVLW .1
+0059   2???           00120     CALL delay_1_us
+005A   2???           00121     CALL clean_screen
+005B   3001           00122     MOVLW .1
+005C   2???           00123     CALL delay_1_us
+                      00124     
+005D   2???           00125     CALL show_sentence
+005E   3001           00126     MOVLW .1
+005F   2???           00127     CALL delay_1_us
+0060   2???           00128     CALL clean_screen
+0061   3001           00129     MOVLW .1
+0062   2???           00130     CALL delay_1_us
+                      00131     
+0063   2???           00132     CALL blink_sentence
+                      00133     
+                      00134     
+                      00135     
+0064   2???           00136     GOTO loop 
+                      00137 
+                      00138 
+0065                  00139 show_sentence
+0065   3020           00140         MOVLW ' ' ;Textos que se mostraran en el LDC ASI en todos los SHOW_
+0066   2???           00141         CALL send_letter
+0067   3055           00142         MOVLW 'U'
+0068   2???           00143         CALL send_letter
+0069   3020           00144         MOVLW ' '
+006A   2???           00145         CALL send_letter
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+006B   3041           00146         MOVLW 'A'
+006C   2???           00147         CALL send_letter
+006D   3020           00148         MOVLW ' '
+006E   2???           00149         CALL send_letter
+006F   3045           00150         MOVLW 'E'
+0070   2???           00151         CALL send_letter
+0071   3020           00152         MOVLW ' ' 
+0072   2???           00153         CALL send_letter
+0073   304D           00154         MOVLW 'M'
+0074   2???           00155         CALL send_letter
+                      00156 
+0075   0008           00157         RETURN
+                      00158 
+Warning[207]: Found label after column 1. (show_A)
+0076                  00159    show_A
+0076   3020           00160         MOVLW ' '
+0077   2???           00161         CALL send_letter
+0078   3020           00162         MOVLW ' '
+0079   2???           00163         CALL send_letter
+007A   3055           00164         MOVLW 'U'
+007B   2???           00165         CALL send_letter
+007C   3020           00166         MOVLW ' '
+007D   2???           00167         CALL send_letter
+007E   3041           00168         MOVLW 'A'
+007F   2???           00169         CALL send_letter
+0080   3020           00170         MOVLW ' '
+0081   2???           00171         CALL send_letter
+0082   3045           00172         MOVLW 'E'
+0083   2???           00173         CALL send_letter
+0084   3020           00174         MOVLW ' ' 
+0085   2???           00175         CALL send_letter
+0086   304D           00176         MOVLW 'M'
+0087   2???           00177         CALL send_letter
+                      00178 
+0088   0008           00179         RETURN
+0089                  00180 show_B
+0089   3020           00181         MOVLW ' '
+008A   2???           00182         CALL send_letter
+008B   3020           00183         MOVLW ' '
+008C   2???           00184         CALL send_letter
+008D   3020           00185         MOVLW ' '
+008E   2???           00186         CALL send_letter
+008F   3055           00187         MOVLW 'U'
+0090   2???           00188         CALL send_letter
+0091   3020           00189         MOVLW ' '
+0092   2???           00190         CALL send_letter
+0093   3041           00191         MOVLW 'A'
+0094   2???           00192         CALL send_letter
+0095   3020           00193         MOVLW ' '
+0096   2???           00194         CALL send_letter
+0097   3045           00195         MOVLW 'E'
+0098   2???           00196         CALL send_letter
+0099   3020           00197         MOVLW ' ' 
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE  5
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+009A   2???           00198         CALL send_letter
+009B   304D           00199         MOVLW 'M'
+009C   2???           00200         CALL send_letter
+                      00201 
+009D   0008           00202         RETURN
+                      00203         
+009E                  00204 show_C
+009E   3020           00205         MOVLW ' '
+009F   2???           00206         CALL send_letter
+00A0   3020           00207         MOVLW ' '
+00A1   2???           00208         CALL send_letter
+00A2   3020           00209         MOVLW ' '
+00A3   2???           00210         CALL send_letter
+00A4   3020           00211         MOVLW ' '
+00A5   2???           00212         CALL send_letter
+00A6   3055           00213         MOVLW 'U'
+00A7   2???           00214         CALL send_letter
+00A8   3020           00215         MOVLW ' '
+00A9   2???           00216         CALL send_letter
+00AA   3041           00217         MOVLW 'A'
+00AB   2???           00218         CALL send_letter
+00AC   3020           00219         MOVLW ' '
+00AD   2???           00220         CALL send_letter
+00AE   3045           00221         MOVLW 'E'
+00AF   2???           00222         CALL send_letter
+00B0   3020           00223         MOVLW ' ' 
+00B1   2???           00224         CALL send_letter
+00B2   304D           00225         MOVLW 'M'
+00B3   2???           00226         CALL send_letter
+                      00227 
+00B4   0008           00228         RETURN
+                      00229         
+00B5                  00230 show_D
+00B5   3020           00231         MOVLW ' '
+00B6   2???           00232         CALL send_letter
+00B7   3020           00233         MOVLW ' '
+00B8   2???           00234         CALL send_letter
+00B9   3020           00235         MOVLW ' '
+00BA   2???           00236         CALL send_letter
+00BB   3020           00237         MOVLW ' '
+00BC   2???           00238         CALL send_letter
+00BD   3020           00239         MOVLW ' '
+00BE   2???           00240         CALL send_letter
+00BF   3055           00241         MOVLW 'U'
+00C0   2???           00242         CALL send_letter
+00C1   3020           00243         MOVLW ' '
+00C2   2???           00244         CALL send_letter
+00C3   3041           00245         MOVLW 'A'
+00C4   2???           00246         CALL send_letter
+00C5   3020           00247         MOVLW ' '
+00C6   2???           00248         CALL send_letter
+00C7   3045           00249         MOVLW 'E'
+00C8   2???           00250         CALL send_letter
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE  6
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00C9   3020           00251         MOVLW ' ' 
+00CA   2???           00252         CALL send_letter
+00CB   304D           00253         MOVLW 'M'
+00CC   2???           00254         CALL send_letter
+                      00255 
+00CD   0008           00256         RETURN
+                      00257         
+00CE                  00258 show_E
+00CE   3020           00259         MOVLW ' '
+00CF   2???           00260         CALL send_letter
+00D0   3020           00261         MOVLW ' '
+00D1   2???           00262         CALL send_letter
+00D2   3020           00263         MOVLW ' '
+00D3   2???           00264         CALL send_letter
+00D4   3020           00265         MOVLW ' '
+00D5   2???           00266         CALL send_letter
+00D6   3020           00267         MOVLW ' '
+00D7   2???           00268         CALL send_letter
+00D8   3020           00269         MOVLW ' '
+00D9   2???           00270         CALL send_letter
+00DA   3055           00271         MOVLW 'U'
+00DB   2???           00272         CALL send_letter
+00DC   3020           00273         MOVLW ' '
+00DD   2???           00274         CALL send_letter
+00DE   3041           00275         MOVLW 'A'
+00DF   2???           00276         CALL send_letter
+00E0   3020           00277         MOVLW ' '
+00E1   2???           00278         CALL send_letter
+00E2   3045           00279         MOVLW 'E'
+00E3   2???           00280         CALL send_letter
+00E4   3020           00281         MOVLW ' ' 
+00E5   2???           00282         CALL send_letter
+00E6   304D           00283         MOVLW 'M'
+00E7   2???           00284         CALL send_letter
+                      00285         
+                      00286 
+00E8   0008           00287         RETURN
+                      00288         
+00E9                  00289 show_F
+00E9   3020           00290         MOVLW ' '
+00EA   2???           00291         CALL send_letter
+00EB   3020           00292         MOVLW ' '
+00EC   2???           00293         CALL send_letter
+00ED   3020           00294         MOVLW ' '
+00EE   2???           00295         CALL send_letter
+00EF   3020           00296         MOVLW ' '
+00F0   2???           00297         CALL send_letter
+00F1   3020           00298         MOVLW ' '
+00F2   2???           00299         CALL send_letter
+00F3   3020           00300         MOVLW ' '
+00F4   2???           00301         CALL send_letter
+00F5   3020           00302         MOVLW ' '
+00F6   2???           00303         CALL send_letter
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE  7
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00F7   3055           00304         MOVLW 'U'
+00F8   2???           00305         CALL send_letter
+00F9   3020           00306         MOVLW ' '
+00FA   2???           00307         CALL send_letter
+00FB   3041           00308         MOVLW 'A'
+00FC   2???           00309         CALL send_letter
+00FD   3020           00310         MOVLW ' '
+00FE   2???           00311         CALL send_letter
+00FF   3045           00312         MOVLW 'E'
+0100   2???           00313         CALL send_letter
+0101   3020           00314         MOVLW ' ' 
+0102   2???           00315         CALL send_letter
+0103   304D           00316         MOVLW 'M'
+0104   2???           00317         CALL send_letter
+                      00318         
+                      00319 
+0105   0008           00320         RETURN
+                      00321         
+                      00322         
+0106                  00323 show_G
+                      00324         
+0106   3020           00325         MOVLW ' '
+0107   2???           00326         CALL send_letter
+0108   3020           00327         MOVLW ' '
+0109   2???           00328         CALL send_letter
+010A   3020           00329         MOVLW ' '
+010B   2???           00330         CALL send_letter
+010C   3020           00331         MOVLW ' '
+010D   2???           00332         CALL send_letter
+010E   3020           00333         MOVLW ' '
+010F   2???           00334         CALL send_letter
+0110   3020           00335         MOVLW ' '
+0111   2???           00336         CALL send_letter
+0112   3020           00337         MOVLW ' '
+0113   2???           00338         CALL send_letter
+0114   3020           00339         MOVLW ' '
+0115   2???           00340         CALL send_letter
+0116   3055           00341         MOVLW 'U'
+0117   2???           00342         CALL send_letter
+0118   3020           00343         MOVLW ' '
+0119   2???           00344         CALL send_letter
+011A   3041           00345         MOVLW 'A'
+011B   2???           00346         CALL send_letter
+011C   3020           00347         MOVLW ' '
+011D   2???           00348         CALL send_letter
+011E   3045           00349         MOVLW 'E'
+011F   2???           00350         CALL send_letter
+0120   3020           00351         MOVLW ' ' 
+0121   2???           00352         CALL send_letter
+0122   304D           00353         MOVLW 'M'
+0123   2???           00354         CALL send_letter
+                      00355         
+                      00356 
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE  8
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0124   0008           00357         RETURN
+                      00358     
+                      00359     
+0125                  00360 blink_sentence
+0125   3003           00361     MOVLW 3 ; Mostrar Letra por letra
+0126   00A0           00362     MOVWF 0x20 ; Guarda el valor en un registro
+Warning[207]: Found label after column 1. (BLINK_LOOP)
+0127                  00363     BLINK_LOOP
+0127   3054           00364         MOVLW 'T' ; Muestra la letra 'T' para el parpadeo
+0128   2???           00365             CALL send_letter
+0129   2???           00366             CALL delay_s ; Retardo para el parpadeo
+012A   3045           00367             MOVLW 'E' ; Muestra la letra 'E' para el parpadeo
+012B   2???           00368             CALL send_letter
+012C   2???           00369             CALL delay_s ; Retardo para el parpadeo
+012D   3020           00370             MOVLW ' ' ; Espacio en blanco para separar las letras
+012E   2???           00371             CALL send_letter
+012F   2???           00372             CALL delay_s ; Retardo para el parpadeo
+0130   3051           00373             MOVLW 'Q' ; Muestra la letra 'Q' para el parpadeo
+0131   2???           00374             CALL send_letter
+0132   2???           00375             CALL delay_s ; Retardo para el parpadeo
+0133   3055           00376             MOVLW 'U' ; Muestra la letra 'U' para el parpadeo
+0134   2???           00377             CALL send_letter
+0135   2???           00378             CALL delay_s ; Retardo para el parpadeo
+0136   3049           00379             MOVLW 'I' ; Muestra la letra 'I' para el parpadeo
+0137   2???           00380             CALL send_letter
+0138   2???           00381             CALL delay_s ; Retardo para el parpadeo
+0139   3045           00382             MOVLW 'E' ; Muestra la letra 'E' para el parpadeo
+013A   2???           00383             CALL send_letter
+013B   2???           00384             CALL delay_s ; Retardo para el parpadeo
+013C   3052           00385             MOVLW 'R' ; Muestra la letra 'R' para el parpadeo
+013D   2???           00386             CALL send_letter
+013E   2???           00387             CALL delay_s ; Retardo para el parpadeo
+013F   304F           00388             MOVLW 'O' ; Muestra la letra 'O' para el parpadeo
+0140   2???           00389             CALL send_letter
+0141   2???           00390             CALL delay_s ; Retardo para el parpadeo
+0142   2???           00391             CALL clean_screen
+0143   3002           00392             MOVLW .2
+0144   2???           00393             CALL delay_s
+                      00394 
+0145   0BA0           00395         DECFSZ 0x20, F ; Decrementa el contador de parpadeo
+0146   2???           00396         GOTO BLINK_LOOP
+                      00397 
+0147   0008           00398     RETURN
+                      00399     
+0148                  00400 send_letter
+0148   1508           00401     BSF RS ; Modo de caracter
+0149   1188           00402     BCF RW ; Modo de escritura
+014A   0086           00403     MOVWF LCD_out ; Envía el dato al LCD
+014B   1208           00404     BCF EN ; Fin del pulso de habilitación
+014C   1608           00405     BSF EN ; Pulso de habilitación
+014D   2???           00406     CALL delay_1_ms ; Retardo opcional para visualizar la letra
+014E   0008           00407     RETURN
+                      00408 
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE  9
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+014F                  00409 clean_screen
+014F   1108           00410     BCF RS ; Modo de comando
+0150   1188           00411     BCF RW ; Modo de escritura
+0151   1608           00412     BSF EN ; Pulso de habilitación
+0152   3001           00413     MOVLW b'00000001' ; Comando para limpiar la pantalla
+0153   0086           00414     MOVWF LCD_out
+0154   1208           00415     BCF EN ; Fin del pulso de habilitación
+0155   300A           00416     MOVLW .10
+0156   2???           00417     CALL delay_ms ; Retardo para esperar que se limpie la pantalla
+0157   1608           00418     BSF EN ; Pulso de habilitación
+0158   0008           00419     RETURN
+                      00420 
+0159                  00421 config_LCD
+                      00422     ; Inicialización aproximada (35-50 ms)
+0159   1108           00423     BCF RS ; Modo de comando
+015A   1188           00424     BCF RW ; Modo de escritura
+015B   1608           00425     BSF EN ; Pulso de habilitación
+015C   3032           00426     MOVLW .50
+015D   2???           00427     CALL delay_ms
+                      00428     ; Fin de la inicialización
+                      00429 
+                      00430     ; Comando function set
+015E   300C           00431     MOVLW b'00001100'
+015F   0086           00432     MOVWF LCD_out
+0160   1208           00433     BCF EN ; Fin del pulso de habilitación
+0161   2???           00434     CALL delay_1_ms
+0162   1608           00435     BSF EN ; Pulso de habilitación
+                      00436 
+                      00437     ; Comando display
+0163   3038           00438     MOVLW b'00111000'
+0164   0086           00439     MOVWF LCD_out
+0165   1208           00440     BCF EN ; Fin del pulso de habilitación
+0166   2???           00441     CALL delay_1_ms
+0167   1608           00442     BSF EN ; Pulso de habilitación
+0168   0008           00443     RETURN
+                      00444 
+                      00445 #include<delays_4MHz.inc>
+                      00001 ;biblioteca
+                      00002     CBLOCK
+  00000020            00003 F_aux_retardo_ms
+  00000021            00004 F_aux_retardo_ls
+  00000022            00005 F_aux_retardo_s
+  00000023            00006 F_aux_retardo_us
+                      00007     ENDC
+                      00008   
+0169                  00009 config_timer0
+0169   1683           00010     BSF STATUS, RP0
+016A   1303           00011     BCF STATUS, RP1
+016B   30C2           00012     MOVLW b'11000010'
+016C   3081           00013     MOVLW OPTION_REG
+016D   1283           00014     BCF STATUS, RP0
+016E   0008           00015     RETURN
+                      00016 
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE 10
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+016F                  00017 delay_s
+016F   00A2           00018     MOVWF F_aux_retardo_s
+0170   2???           00019     CALL delay_1_s
+0171   0BA2           00020     DECFSZ F_aux_retardo_s, F
+0172   2???           00021     GOTO $-2
+0173   0008           00022     RETURN
+                      00023   
+0174                  00024 delay_1_s
+0174   3005           00025     MOVLW .5
+0175   00A1           00026     MOVWF F_aux_retardo_ls
+0176   30C8           00027     MOVLW .200
+0177   2???           00028     CALL delay_ms
+0178   0BA1           00029     DECFSZ F_aux_retardo_ls, F
+0179   2???           00030     GOTO $-3
+017A   0008           00031     RETURN
+                      00032     
+017B                  00033 delay_ms
+017B   00A0           00034     MOVWF F_aux_retardo_ms ; contiene el numero de ms de retardo
+017C   2???           00035     CALL delay_1_ms
+017D   0BA0           00036     DECFSZ F_aux_retardo_ms, F
+017E   2???           00037     GOTO $-2
+017F   0008           00038     RETURN
+                      00039     
+0180                  00040 delay_1_ms
+0180   3005           00041     MOVLW 0x05
+0181   0000           00042     NOP
+0182   0000           00043     NOP
+0183   0000           00044     NOP
+0184   0000           00045     NOP
+0185   0000           00046     NOP
+0186   0000           00047     NOP
+0187   0081           00048     MOVWF TMR0
+0188   1F81           00049     BTFSS TMR0, 7
+0189   2???           00050     GOTO $-1
+018A   0008           00051     RETURN
+                      00052     
+018B                  00053 delay_1_us1
+018B   3001           00054     MOVLW .1 
+018C   00A3           00055     MOVWF F_aux_retardo_us
+018D   2???           00056     CALL $+1
+018E   0000           00057     NOP
+018F   0000           00058     NOP
+0190   0000           00059     NOP
+0191   0BA3           00060     DECFSZ F_aux_retardo_us, F
+0192   2???           00061     GOTO $-4
+0193   0008           00062     RETURN
+0194                  00063 delay_1_us
+0194   2???           00064     CALL delay_1_us1
+0195   2???           00065     CALL delay_1_us1
+0196   2???           00066     CALL delay_1_us1
+0197   2???           00067     CALL delay_1_us1
+0198   2???           00068     CALL delay_1_us1
+0199   2???           00069     CALL delay_1_us1
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE 11
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+019A   2???           00070     CALL delay_1_us1
+019B   2???           00071     CALL delay_1_us1
+019C   2???           00072     CALL delay_1_us1
+019D   2???           00073     CALL delay_1_us1
+019E   2???           00074     CALL delay_1_us1
+019F   2???           00075     CALL delay_1_us1
+01A0   2???           00076     CALL delay_1_us1
+01A1   2???           00077     CALL delay_1_us1
+01A2   2???           00078     CALL delay_1_us1
+01A3   2???           00079     CALL delay_1_us1
+01A4   2???           00080     CALL delay_1_us1
+01A5   2???           00081     CALL delay_1_us1
+01A6   2???           00082     CALL delay_1_us1
+01A7   2???           00083     CALL delay_1_us1
+01A8   2???           00084     CALL delay_1_us1
+01A9   2???           00085     CALL delay_1_us1
+01AA   2???           00086     CALL delay_1_us1
+01AB   2???           00087     CALL delay_1_us1
+01AC   2???           00088     CALL delay_1_us1
+01AD   2???           00089     CALL delay_1_us1
+01AE   2???           00090     CALL delay_1_us1
+01AF   2???           00091     CALL delay_1_us1
+01B0   2???           00092     CALL delay_1_us1
+01B1   2???           00093     CALL delay_1_us1
+01B2   2???           00094     CALL delay_1_us1
+01B3   2???           00095     CALL delay_1_us1
+01B4   2???           00096     CALL delay_1_us1
+01B5   2???           00097     CALL delay_1_us1
+01B6   2???           00098     CALL delay_1_us1
+01B7   2???           00099     CALL delay_1_us1
+01B8   2???           00100     CALL delay_1_us1
+01B9   2???           00101     CALL delay_1_us1
+01BA   2???           00102     CALL delay_1_us1
+01BB   2???           00103     CALL delay_1_us1
+01BC   2???           00104     CALL delay_1_us1
+01BD   2???           00105     CALL delay_1_us1
+01BE   2???           00106     CALL delay_1_us1
+01BF   2???           00107     CALL delay_1_us1
+01C0   2???           00108     CALL delay_1_us1
+01C1   2???           00109     CALL delay_1_us1
+01C2   2???           00110     CALL delay_1_us1
+01C3   2???           00111     CALL delay_1_us1
+01C4   2???           00112     CALL delay_1_us1
+01C5   2???           00113     CALL delay_1_us1
+Warning[205]: Found directive in column 1. (END)
+3F79                  00446 END
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE 12
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+ACKDT                             00000005
+ACKEN                             00000004
+ACKSTAT                           00000006
+ADCON0                            0000001F
+ADCON1                            0000009F
+ADCS0                             00000006
+ADCS1                             00000007
+ADCS2                             00000006
+ADDEN                             00000003
+ADFM                              00000007
+ADIE                              00000006
+ADIF                              00000006
+ADON                              00000000
+ADRESH                            0000001E
+ADRESL                            0000009E
+BCLIE                             00000003
+BCLIF                             00000003
+BF                                00000000
+BLINK_LOOP                        00000127
+BRGH                              00000002
+C                                 00000000
+C1INV                             00000004
+C1OUT                             00000006
+C2INV                             00000005
+C2OUT                             00000007
+CCP1CON                           00000017
+CCP1IE                            00000002
+CCP1IF                            00000002
+CCP1M0                            00000000
+CCP1M1                            00000001
+CCP1M2                            00000002
+CCP1M3                            00000003
+CCP1X                             00000005
+CCP1Y                             00000004
+CCP2CON                           0000001D
+CCP2IE                            00000000
+CCP2IF                            00000000
+CCP2M0                            00000000
+CCP2M1                            00000001
+CCP2M2                            00000002
+CCP2M3                            00000003
+CCP2X                             00000005
+CCP2Y                             00000004
+CCPR1                             00000015
+CCPR1H                            00000016
+CCPR1L                            00000015
+CCPR2                             0000001B
+CCPR2H                            0000001C
+CCPR2L                            0000001B
+CHS0                              00000003
+CHS1                              00000004
+CHS2                              00000005
+CIS                               00000003
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE 13
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+CKE                               00000006
+CKP                               00000004
+CM0                               00000000
+CM1                               00000001
+CM2                               00000002
+CMCON                             0000009C
+CMIE                              00000006
+CMIF                              00000006
+CREN                              00000004
+CSRC                              00000007
+CVR0                              00000000
+CVR1                              00000001
+CVR2                              00000002
+CVR3                              00000003
+CVRCON                            0000009D
+CVREN                             00000007
+CVROE                             00000006
+CVRR                              00000005
+D                                 00000005
+DATA_ADDRESS                      00000005
+DC                                00000001
+D_A                               00000005
+D_NOT_A                           00000005
+EEADR                             0000010D
+EEADRH                            0000010F
+EECON1                            0000018C
+EECON2                            0000018D
+EEDATA                            0000010C
+EEDATH                            0000010E
+EEIE                              00000004
+EEIF                              00000004
+EEPGD                             00000007
+EN                                PORTD,4
+F                                 00000001
+FERR                              00000002
+FSR                               00000004
+F_aux_retardo_ls                  00000021
+F_aux_retardo_ms                  00000020
+F_aux_retardo_s                   00000022
+F_aux_retardo_us                  00000023
+GCEN                              00000007
+GIE                               00000007
+GO                                00000002
+GO_DONE                           00000002
+GO_NOT_DONE                       00000002
+I2C_DATA                          00000005
+I2C_READ                          00000002
+I2C_START                         00000003
+I2C_STOP                          00000004
+IBF                               00000007
+IBOV                              00000005
+INDF                              00000000
+INTCON                            0000000B
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE 14
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+INTE                              00000004
+INTEDG                            00000006
+INTF                              00000001
+IRP                               00000007
+LCD_out                           PORTB
+NOT_A                             00000005
+NOT_ADDRESS                       00000005
+NOT_BO                            00000000
+NOT_BOR                           00000000
+NOT_DONE                          00000002
+NOT_PD                            00000003
+NOT_POR                           00000001
+NOT_RBPU                          00000007
+NOT_RC8                           00000006
+NOT_T1SYNC                        00000002
+NOT_TO                            00000004
+NOT_TX8                           00000006
+NOT_W                             00000002
+NOT_WRITE                         00000002
+OBF                               00000006
+OERR                              00000001
+OPTION_REG                        00000081
+P                                 00000004
+PCFG0                             00000000
+PCFG1                             00000001
+PCFG2                             00000002
+PCFG3                             00000003
+PCL                               00000002
+PCLATH                            0000000A
+PCON                              0000008E
+PEIE                              00000006
+PEN                               00000002
+PIE1                              0000008C
+PIE2                              0000008D
+PIR1                              0000000C
+PIR2                              0000000D
+PORTA                             00000005
+PORTB                             00000006
+PORTC                             00000007
+PORTD                             00000008
+PORTE                             00000009
+PR2                               00000092
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+PSPIE                             00000007
+PSPIF                             00000007
+PSPMODE                           00000004
+R                                 00000002
+RA0                               00000000
+RA1                               00000001
+RA2                               00000002
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE 15
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+RA3                               00000003
+RA4                               00000004
+RA5                               00000005
+RB0                               00000000
+RB1                               00000001
+RB2                               00000002
+RB3                               00000003
+RB4                               00000004
+RB5                               00000005
+RB6                               00000006
+RB7                               00000007
+RBIE                              00000003
+RBIF                              00000000
+RC0                               00000000
+RC1                               00000001
+RC2                               00000002
+RC3                               00000003
+RC4                               00000004
+RC5                               00000005
+RC6                               00000006
+RC7                               00000007
+RC8_9                             00000006
+RC9                               00000006
+RCD8                              00000000
+RCEN                              00000003
+RCIE                              00000005
+RCIF                              00000005
+RCREG                             0000001A
+RCSTA                             00000018
+RD                                00000000
+RD0                               00000000
+RD1                               00000001
+RD2                               00000002
+RD3                               00000003
+RD4                               00000004
+RD5                               00000005
+RD6                               00000006
+RD7                               00000007
+RE0                               00000000
+RE1                               00000001
+RE2                               00000002
+READ_WRITE                        00000002
+RP0                               00000005
+RP1                               00000006
+RS                                PORTD,2
+RSEN                              00000001
+RW                                PORTD,3
+RX9                               00000006
+RX9D                              00000000
+R_NOT_W                           00000002
+R_W                               00000002
+S                                 00000003
+SEN                               00000000
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE 16
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+SMP                               00000007
+SPBRG                             00000099
+SPEN                              00000007
+SREN                              00000005
+SSPADD                            00000093
+SSPBUF                            00000013
+SSPCON                            00000014
+SSPCON2                           00000091
+SSPEN                             00000005
+SSPIE                             00000003
+SSPIF                             00000003
+SSPM0                             00000000
+SSPM1                             00000001
+SSPM2                             00000002
+SSPM3                             00000003
+SSPOV                             00000006
+SSPSTAT                           00000094
+STATUS                            00000003
+SYNC                              00000004
+T0CS                              00000005
+T0IE                              00000005
+T0IF                              00000002
+T0SE                              00000004
+T1CKPS0                           00000004
+T1CKPS1                           00000005
+T1CON                             00000010
+T1INSYNC                          00000002
+T1OSCEN                           00000003
+T1SYNC                            00000002
+T2CKPS0                           00000000
+T2CKPS1                           00000001
+T2CON                             00000012
+TMR0                              00000001
+TMR0IE                            00000005
+TMR0IF                            00000002
+TMR1                              0000000E
+TMR1CS                            00000001
+TMR1H                             0000000F
+TMR1IE                            00000000
+TMR1IF                            00000000
+TMR1L                             0000000E
+TMR1ON                            00000000
+TMR2                              00000011
+TMR2IE                            00000001
+TMR2IF                            00000001
+TMR2ON                            00000002
+TOUTPS0                           00000003
+TOUTPS1                           00000004
+TOUTPS2                           00000005
+TOUTPS3                           00000006
+TRISA                             00000085
+TRISA0                            00000000
+TRISA1                            00000001
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE 17
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+TRISA2                            00000002
+TRISA3                            00000003
+TRISA4                            00000004
+TRISA5                            00000005
+TRISB                             00000086
+TRISB0                            00000000
+TRISB1                            00000001
+TRISB2                            00000002
+TRISB3                            00000003
+TRISB4                            00000004
+TRISB5                            00000005
+TRISB6                            00000006
+TRISB7                            00000007
+TRISC                             00000087
+TRISC0                            00000000
+TRISC1                            00000001
+TRISC2                            00000002
+TRISC3                            00000003
+TRISC4                            00000004
+TRISC5                            00000005
+TRISC6                            00000006
+TRISC7                            00000007
+TRISD                             00000088
+TRISD0                            00000000
+TRISD1                            00000001
+TRISD2                            00000002
+TRISD3                            00000003
+TRISD4                            00000004
+TRISD5                            00000005
+TRISD6                            00000006
+TRISD7                            00000007
+TRISE                             00000089
+TRISE0                            00000000
+TRISE1                            00000001
+TRISE2                            00000002
+TRMT                              00000001
+TX8_9                             00000006
+TX9                               00000006
+TX9D                              00000000
+TXD8                              00000000
+TXEN                              00000005
+TXIE                              00000004
+TXIF                              00000004
+TXREG                             00000019
+TXSTA                             00000098
+UA                                00000001
+W                                 00000000
+WCOL                              00000007
+WR                                00000001
+WREN                              00000002
+WRERR                             00000003
+Z                                 00000002
+_.org_0_0172                      00000172
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE 18
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+_.org_0_0179                      00000179
+_.org_0_017E                      0000017E
+_.org_0_0189                      00000189
+_.org_0_018D                      0000018D
+_.org_0_0192                      00000192
+_BODEN_OFF                        00003FBF
+_BODEN_ON                         00003FFF
+_BOREN_OFF                        00003FBF
+_BOREN_ON                         00003FFF
+_CONFIG                           00002007
+_CPD_OFF                          00003FFF
+_CPD_ON                           00003EFF
+_CP_ALL                           00001FFF
+_CP_OFF                           00003FFF
+_CP_ON                            00001FFF
+_DEBUG_OFF                        00003FFF
+_DEBUG_ON                         000037FF
+_DEVID1                           00002006
+_FOSC_EXTRC                       00003FFF
+_FOSC_HS                          00003FFE
+_FOSC_LP                          00003FFC
+_FOSC_XT                          00003FFD
+_HS_OSC                           00003FFE
+_IDLOC0                           00002000
+_IDLOC1                           00002001
+_IDLOC2                           00002002
+_IDLOC3                           00002003
+_LP_OSC                           00003FFC
+_LVP_OFF                          00003F7F
+_LVP_ON                           00003FFF
+_PWRTE_OFF                        00003FFF
+_PWRTE_ON                         00003FF7
+_RC_OSC                           00003FFF
+_WDTE_OFF                         00003FFB
+_WDTE_ON                          00003FFF
+_WDT_OFF                          00003FFB
+_WDT_ON                           00003FFF
+_WRT_1FOURTH                      00003BFF
+_WRT_256                          00003DFF
+_WRT_HALF                         000039FF
+_WRT_OFF                          00003FFF
+_XT_OSC                           00003FFD
+__16F877A                         00000001
+blink_sentence                    00000125
+clean_screen                      0000014F
+config_LCD                        00000159
+config_timer0                     00000169
+delay_1_ms                        00000180
+delay_1_s                         00000174
+delay_1_us                        00000194
+delay_1_us1                       0000018B
+delay_ms                          0000017B
+delay_s                           0000016F
+MPASM 5.84                         ORDI2.ASM   12-13-2023  16:21:09         PAGE 19
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+loop                              00000009
+send_letter                       00000148
+show_A                            00000076
+show_B                            00000089
+show_C                            0000009E
+show_D                            000000B5
+show_E                            000000CE
+show_F                            000000E9
+show_G                            00000106
+show_sentence                     00000065
+
+Errors   :     0
+Warnings :     5 reported,     0 suppressed
+Messages :     2 reported,     0 suppressed
+
+

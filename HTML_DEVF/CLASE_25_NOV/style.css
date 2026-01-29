@@ -1,0 +1,45 @@
+.main-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: crimson;
+    border-radius: 5px;
+    padding: 2rem;
+    transition: 1s;
+}
+
+.main-container:hover{
+    background-color: cornflowerblue;
+    transition: 1s;
+}
+
+.image-container{
+    width: 50rem;
+    transition: 100ms;
+}
+
+.image-container:hover{
+    scale: 1.3;
+    transition: 100ms;
+}
+
+.image-container img{
+    width: 100%;
+}
+
+.list-container{
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    padding: 2rem;
+}
+
+.list-container li{
+    transition: 200ms;
+}
+
+.list-container li:hover{
+    scale: 1.3;
+    color: white;
+    transition: 200ms;
+}

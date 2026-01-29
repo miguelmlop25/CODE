@@ -1,0 +1,4 @@
+Message[302] C:\USERS\MIGUE\MPLABXPROJECTS\ORDI.X\ORDI.ASM 17 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] C:\USERS\MIGUE\MPLABXPROJECTS\ORDI.X\ORDI.ASM 18 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Warning[207] C:\USERS\MIGUE\MPLABXPROJECTS\ORDI.X\ORDI.ASM 57 : Found label after column 1. (send_letter)
+Warning[205] C:\USERS\MIGUE\MPLABXPROJECTS\ORDI.X\ORDI.ASM 105 : Found directive in column 1. (END)

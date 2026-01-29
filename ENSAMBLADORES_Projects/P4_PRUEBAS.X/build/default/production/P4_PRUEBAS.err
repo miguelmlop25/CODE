@@ -1,0 +1,9 @@
+Warning[205] C:\USERS\MIGUE\MPLABXPROJECTS\P4_PRUEBAS.X\P4_PRUEBAS.ASM 4 : Found directive in column 1. (__CONFIG)
+Warning[205] C:\USERS\MIGUE\MPLABXPROJECTS\P4_PRUEBAS.X\P4_PRUEBAS.ASM 5 : Found directive in column 1. (LIST)
+Warning[205] C:\USERS\MIGUE\MPLABXPROJECTS\P4_PRUEBAS.X\P4_PRUEBAS.ASM 19 : Found directive in column 1. (org)
+Warning[203] C:\USERS\MIGUE\MPLABXPROJECTS\P4_PRUEBAS.X\P4_PRUEBAS.ASM 20 : Found opcode in column 1. (goto)
+Message[302] C:\USERS\MIGUE\MPLABXPROJECTS\P4_PRUEBAS.X\P4_PRUEBAS.ASM 27 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] C:\USERS\MIGUE\MPLABXPROJECTS\P4_PRUEBAS.X\P4_PRUEBAS.ASM 29 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Error[108]   C:\USERS\MIGUE\MPLABXPROJECTS\P4_PRUEBAS.X\P4_PRUEBAS.ASM 43 : Illegal character (,)
+Error[108]   C:\USERS\MIGUE\MPLABXPROJECTS\P4_PRUEBAS.X\P4_PRUEBAS.ASM 52 : Illegal character (,)
+Warning[205] C:\USERS\MIGUE\MPLABXPROJECTS\P4_PRUEBAS.X\P4_PRUEBAS.ASM 58 : Found directive in column 1. (end)

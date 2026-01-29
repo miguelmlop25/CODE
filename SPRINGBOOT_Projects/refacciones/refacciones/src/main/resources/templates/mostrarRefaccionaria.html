@@ -1,0 +1,19 @@
+<!-- File: src/main/resources/templates/mostrarRefaccionaria.html -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Datos de la Refaccionaria</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-4">
+    <h3 class="display-4">Datos guardados</h3>
+    <p><strong>Nombre:</strong> <span th:text="${nombre}"></span></p>
+    <p><strong>Dirección:</strong> <span th:text="${direccion}"></span></p>
+    <a th:href="@{/automoviles/crear}" class="btn btn-primary">Registrar otra</a>
+    <a th:href="@{/automoviles/refacciones}" class="btn btn-secondary">Volver al listado</a>
+</div>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

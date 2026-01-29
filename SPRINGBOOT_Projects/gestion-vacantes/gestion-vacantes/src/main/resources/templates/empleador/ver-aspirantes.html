@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aspirantes - <span th:text="${vacante.titulo}"></span></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/empleador/dashboard">
+            <i class="bi bi-building"></i> Panel Empleador
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/empleador/dashboard">
+                        <i class="bi bi-speedometer2"></i> Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/empleador/vacantes">
+                        <i class="bi bi-list-ul"></i> Mis Vacantes
+                    </a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="btn btn-outline-light">
+                            <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Content -->
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/empleador/vacantes">Vacantes</a></li>
+                    <li class="breadcrumb-item active" th:text="${vacante.titulo}"></li>
+                </ol>
+            </nav>
+
+            <h2><i class="bi bi-people-fill"></i> Aspirantes Interesados</h2>
+            <p class="text-muted">Vacante: <strong th:text="${vacante.titulo}"></strong></p>
+
+            <!-- Mensajes -->
+            <div th:if="${mensaje}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle me-2"></i>
+                <span th:text="${mensaje}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                <span th:text="${error}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <!-- Lista de aspirantes -->
+            <div th:if="${solicitudes.size() == 0}" class="alert alert-info mt-4">
+                <i class="bi bi-info-circle"></i> Aún no hay aspirantes para esta vacante.
+            </div>
+
+            <div class="row mt-4" th:if="${solicitudes.size() > 0}">
+                <div class="col-md-12">
+                    <div class="accordion" id="solicitudesAccordion">
+                        <div class="accordion-item" th:each="solicitud, iterStat : ${solicitudes}">
+                            <h2 class="accordion-header" th:id="'heading' + ${solicitud.id}">
+                                <button class="accordion-button collapsed" type="button"
+                                        data-bs-toggle="collapse"
+                                        th:attr="data-bs-target='#collapse' + ${solicitud.id}">
+                                    <div class="w-100 d-flex justify-content-between align-items-center pe-3">
+                                        <div>
+                                            <i class="bi bi-person-circle"></i>
+                                            <strong th:text="${solicitud.aspirante.nombre}"></strong>
+                                            <span class="badge ms-2"
+                                                  th:classappend="${solicitud.estado.name() == 'PENDIENTE' ? 'text-bg-warning' :
+                                                                      solicitud.estado.name() == 'REVISADA' ? 'text-bg-info' :
+                                                                      solicitud.estado.name() == 'ACEPTADA' ? 'text-bg-success' : 'text-bg-danger'}"
+                                                  th:text="${solicitud.estado.displayName}"></span>
+                                        </div>
+                                        <small class="text-muted"
+                                               th:text="${#temporals.format(solicitud.fechaSolicitud, 'dd/MM/yyyy HH:mm')}"></small>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div th:id="'collapse' + ${solicitud.id}"
+                                 class="accordion-collapse collapse"
+                                 th:attr="data-bs-parent='#solicitudesAccordion'">
+                                <div class="accordion-body">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <h5>Información del Aspirante</h5>
+                                            <p><strong>Correo:</strong> <span th:text="${solicitud.aspirante.correo}"></span></p>
+                                            <p><strong>Habilidades:</strong></p>
+                                            <p class="text-muted" th:text="${solicitud.aspirante.habilidades}"></p>
+
+                                            <div th:if="${solicitud.notaReclutador != null}">
+                                                <p><strong>Notas:</strong></p>
+                                                <p class="text-muted" th:text="${solicitud.notaReclutador}"></p>
+                                            </div>
+
+                                            <div th:if="${solicitud.mensajeEntrevista != null}" class="alert alert-info">
+                                                <h6><i class="bi bi-calendar-event"></i> Entrevista Programada</h6>
+                                                <p><strong>Fecha:</strong>
+                                                    <span th:text="${#temporals.format(solicitud.fechaEntrevista, 'dd/MM/yyyy HH:mm')}"></span>
+                                                </p>
+                                                <p><strong>Mensaje:</strong> <span th:text="${solicitud.mensajeEntrevista}"></span></p>
+                                            </div>
+
+                                            <a th:href="@{/api/archivos/descargar/{cv}(cv=${solicitud.cvAdjunto})}"
+                                               class="btn btn-outline-primary btn-sm" target="_blank">
+                                                <i class="bi bi-file-pdf"></i> Descargar CV
+                                            </a>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h6>Acciones</h6>
+
+                                            <!-- Botón para programar entrevista -->
+                                            <button type="button" class="btn btn-info btn-sm w-100 mb-2"
+                                                    data-bs-toggle="modal"
+                                                    th:attr="data-bs-target='#entrevistaModal' + ${solicitud.id}">
+                                                <i class="bi bi-calendar-plus"></i> Programar Entrevista
+                                            </button>
+
+                                            <!-- Cambiar estado -->
+                                            <form th:action="@{/empleador/solicitud/{id}/cambiar-estado(id=${solicitud.id})}"
+                                                  method="post" class="mb-2">
+                                                <select name="estado" class="form-select form-select-sm mb-1">
+                                                    <option value="PENDIENTE" th:selected="${solicitud.estado.name() == 'PENDIENTE'}">Pendiente</option>
+                                                    <option value="REVISADA" th:selected="${solicitud.estado.name() == 'REVISADA'}">Revisada</option>
+                                                    <option value="ACEPTADA" th:selected="${solicitud.estado.name() == 'ACEPTADA'}">Aceptada</option>
+                                                    <option value="RECHAZADA" th:selected="${solicitud.estado.name() == 'RECHAZADA'}">Rechazada</option>
+                                                </select>
+                                                <textarea name="nota" class="form-control form-control-sm mb-1"
+                                                          rows="2" placeholder="Nota opcional..."></textarea>
+                                                <button type="submit" class="btn btn-primary btn-sm w-100">
+                                                    <i class="bi bi-save"></i> Actualizar Estado
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modales para programar entrevistas -->
+<div th:each="solicitud : ${solicitudes}">
+    <div class="modal fade" th:id="'entrevistaModal' + ${solicitud.id}" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Programar Entrevista</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form th:action="@{/empleador/solicitud/{id}/programar-entrevista(id=${solicitud.id})}" method="post">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Aspirante</label>
+                            <input type="text" class="form-control" th:value="${solicitud.aspirante.nombre}" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="fechaEntrevista" class="form-label">Fecha y Hora de la Entrevista *</label>
+                            <input type="datetime-local" class="form-control" name="fechaEntrevista" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mensaje" class="form-label">Mensaje para el Aspirante *</label>
+                            <textarea class="form-control" name="mensaje" rows="4"
+                                      placeholder="Ej: La entrevista será virtual. El enlace se enviará 30 minutos antes..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-info">
+                            <i class="bi bi-send"></i> Enviar Notificación
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

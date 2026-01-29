@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Aspirante</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/aspirante/dashboard">
+            <i class="bi bi-person-circle"></i> Panel Aspirante
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/aspirante/dashboard">
+                        <i class="bi bi-speedometer2"></i> Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/aspirante/vacantes">
+                        <i class="bi bi-search"></i> Buscar Vacantes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/aspirante/solicitudes">
+                        <i class="bi bi-file-earmark-text"></i> Mis Solicitudes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/aspirante/perfil">
+                        <i class="bi bi-person"></i> Mi Perfil
+                    </a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle position-relative" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-bell-fill"></i>
+                        <span th:if="${notificaciones > 0}"
+                              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                              th:text="${notificaciones}">0</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                                <span class="dropdown-item-text">
+                                    <span th:text="${notificaciones}">0</span> entrevistas pendientes
+                                </span>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/aspirante/solicitudes">Ver solicitudes</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i> <span th:text="${aspirante.nombre}"></span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/aspirante/perfil">Mi Perfil</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form th:action="@{/logout}" method="post">
+                                <button type="submit" class="dropdown-item">
+                                    <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Content -->
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Bienvenido, <span th:text="${aspirante.nombre}"></span></h2>
+            <p class="text-muted">Encuentra tu próxima oportunidad laboral</p>
+        </div>
+    </div>
+
+    <!-- Notificación de entrevistas -->
+    <div th:if="${notificaciones > 0}" class="alert alert-warning alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <strong>¡Tienes <span th:text="${notificaciones}"></span> entrevista(s) pendiente(s)!</strong>
+        <a href="/aspirante/solicitudes" class="alert-link">Ver detalles</a>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Mensajes -->
+    <div th:if="${mensaje}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i>
+        <span th:text="${mensaje}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-file-earmark-text"></i> Solicitudes Enviadas
+                    </h5>
+                    <h2 class="card-text" th:text="${totalSolicitudes}">0</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-calendar-event"></i> Entrevistas Pendientes
+                    </h5>
+                    <h2 class="card-text" th:text="${notificaciones}">0</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-info">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Acciones Rápidas</h5>
+                    <a href="/aspirante/vacantes" class="btn btn-light btn-sm mt-2">
+                        <i class="bi bi-search"></i> Buscar Vacantes
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Solicitudes recientes -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <h4>Mis Solicitudes Recientes</h4>
+            <div th:if="${solicitudes.size() == 0}" class="alert alert-info">
+                No has enviado solicitudes aún. <a href="/aspirante/vacantes">Buscar vacantes</a>
+            </div>
+
+            <div class="table-responsive" th:if="${solicitudes.size() > 0}">
+                <table class="table table-hover">
+                    <thead>
+                    <tr>
+                        <th>Vacante</th>
+                        <th>Empresa</th>
+                        <th>Fecha de Solicitud</th>
+                        <th>Estado</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="solicitud : ${solicitudes}">
+                        <td th:text="${solicitud.vacante.titulo}"></td>
+                        <td th:text="${solicitud.vacante.empleador.empresa}"></td>
+                        <td th:text="${#temporals.format(solicitud.fechaSolicitud, 'dd/MM/yyyy')}"></td>
+                        <td>
+                                    <span class="badge"
+                                          th:classappend="${solicitud.estado.name() == 'PENDIENTE' ? 'text-bg-warning' :
+                                                          solicitud.estado.name() == 'REVISADA' ? 'text-bg-info' :
+                                                          solicitud.estado.name() == 'ACEPTADA' ? 'text-bg-success' : 'text-bg-danger'}"
+                                          th:text="${solicitud.estado.displayName}"></span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

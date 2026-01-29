@@ -1,0 +1,9 @@
+1|El hobbit|J.R.R.Tolkien|5|George Allen & Unwin|250.0
+16|El hombre mas rico de Babilonia|George Hill|8|Quarzo|400.0
+27|El poder del ahora|Eckhart Tolle|2|Penguin Random|150.0
+42|El principito|Antoine de Saint-Exupéry|7|Salamandra|320.0
+54|El monje que vendió su ferrari|Robin S. Sharma|5|Grijalbo|340.0
+65|Psicología Oscura|Steven Turner|6|Bravex Publications|210.0
+73|Don Quijote de la Mancha|Miguel de Cervantes|3|Librería de Dulau|190.0
+98|Poder sin límites|Tony Robbins|4|Grupo Editorial SAU|280.0
+89|La divina comedia|Dante Aligheri|8|MIRLO|300.0

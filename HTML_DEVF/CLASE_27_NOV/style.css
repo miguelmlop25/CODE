@@ -1,0 +1,46 @@
+/* selectores de tipo etiqueta */
+
+/* selector universal*/
+*{
+  margin: 0%;
+  padding: 0%;
+}
+body{
+  background-color: rgb(255, 127, 142);
+
+}
+header{
+  background-color: bisque;
+  margin: 10px;
+}
+h2{
+  color: blue;
+  font-size: 40px;
+  padding: 5px;
+}
+p{
+  background-color: azure;
+  width: 250px;
+}
+
+/* selector de tipo clase va a empezar con un punto */
+.barra{
+  background-color: blueviolet;
+}
+
+/*selector de tipo ID identificador, va empezar con numeral*/
+#menu{
+  color: aqua;
+}
+
+/* JERARQUICAMENTE le da prioridad a una clase que a una etiqueta*/
+/* NO TIENE NADA QUE VER CON EL ORDEN*/
+
+#menu{
+  color:chocolate;
+}
+
+#menu{
+  color: chartreuse;
+}
+/*UNA CLASE ES MAS ESPECIFICO, Y UN ID TODAVIA MAS*/

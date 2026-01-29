@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Reclutadores</title>
+</head>
+<body>
+<h2>Lista de Reclutadores</h2>
+
+<div th:if="${exito}" style="color:green;" th:text="${exito}"></div>
+<div th:if="${error}" style="color:red;" th:text="${error}"></div>
+
+<p><a th:href="@{/reclutadores/nuevo}">+ Nuevo Reclutador</a></p>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Empresa</th>
+        <th>Email</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="reclutador : ${reclutadores}">
+        <td th:text="${reclutador.id}"></td>
+        <td th:text="${reclutador.nombre}"></td>
+        <td th:text="${reclutador.empresa}"></td>
+        <td th:text="${reclutador.email}"></td>
+        <td>
+            <a th:href="@{'/reclutadores/editar/' + ${reclutador.id}}">Editar</a>
+            <form th:action="@{'/reclutadores/eliminar/' + ${reclutador.id}}" method="post" style="display:inline;" onsubmit="return confirm('¿Estás seguro de eliminar este reclutador?');">
+                <button type="submit">Eliminar</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

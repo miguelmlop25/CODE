@@ -1,0 +1,26 @@
+<!-- File: src/main/resources/templates/promedioCategoria.html -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Promedio por Categoría</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-4">
+    <h3 class="display-6 mb-3">Calcular precio promedio por categoría</h3>
+    <form th:action="@{/automoviles/promedioCategoria}" method="get" class="row g-3">
+        <div class="col-md-6">
+            <label for="categoria" class="form-label">Categoría</label>
+            <input type="text" id="categoria" name="categoria" class="form-control"
+                   placeholder="Ejemplo: Motor" required>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Calcular</button>
+            <a th:href="@{/automoviles/refacciones}" class="btn btn-secondary">Volver</a>
+        </div>
+    </form>
+</div>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

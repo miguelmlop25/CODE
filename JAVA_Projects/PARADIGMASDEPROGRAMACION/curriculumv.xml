@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<curriculumv>
+    <datosM>
+        <MiguelML>
+            <nombre>Miguel Monroy Lopez</nombre>
+            <formacionAcademica>Ingenieria en Computacion</formacionAcademica>
+            <fechadeNacimiento>25/03/2003</fechadeNacimiento>
+            <direccion>Jocotitlan</direccion>
+            <telefono>7122583776</telefono>
+            <correo>miguelmonroy2003lop@gmail.com</correo>
+            <nacionalidad>mexicana</nacionalidad>
+        </MiguelML>
+    </datosM>
+</curriculumv>

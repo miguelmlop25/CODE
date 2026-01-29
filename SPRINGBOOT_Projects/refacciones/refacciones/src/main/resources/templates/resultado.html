@@ -1,0 +1,30 @@
+<!-- File: src/main/resources/templates/resultado.html -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-4">
+    <h3 class="mb-3">Resultados de la búsqueda</h3>
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>ID</th><th>Nombre</th><th>Categoría</th><th>Año</th><th>Precio</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="refaccion : ${refacciones}">
+            <td th:text="${refaccion.id}"></td>
+            <td th:text="${refaccion.nombre_refaccion}"></td>
+            <td th:text="${refaccion.categoria}"></td>
+            <td th:text="${refaccion.anio_fabricacion}"></td>
+            <td th:text="${refaccion.precio_unitario}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

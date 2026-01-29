@@ -1,0 +1,132 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Header Banner */
+.header-banner {
+  width: 100%;
+  display: block;
+}
+
+.header-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Carrusel para mostrar productos */
+.carrusel {
+  width: 100%;
+  overflow: hidden;
+  background: #f8f8f8;
+  padding: 20px 0;
+}
+
+.carrusel-contenedor {
+  display: flex;
+  animation: deslizar 25s linear infinite;
+  gap: 10px;
+  padding: 0 10px;
+}
+
+.carrusel-contenedor img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.carrusel-contenedor img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes deslizar {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Sección de slogan */
+.slogan-section {
+  background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.slogan-content {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.slogan-text {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  max-width: 250px;
+  height: auto;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .slogan-text {
+    font-size: 22px;
+  }
+
+  .logo {
+    max-width: 180px;
+  }
+
+  .carrusel-contenedor img {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .slogan-text {
+    font-size: 18px;
+  }
+
+  .logo {
+    max-width: 150px;
+  }
+
+  .slogan-section {
+    padding: 40px 15px;
+  }
+
+  .carrusel-contenedor img {
+    width: 120px;
+    height: 120px;
+  }
+}
